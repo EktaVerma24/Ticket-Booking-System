@@ -3,6 +3,7 @@ package ticket.booking.services;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import ticket.booking.entities.Ticket;
+import ticket.booking.entities.Train;
 import ticket.booking.entities.User;
 import ticket.booking.util.UserServiceUtil;
 
@@ -80,5 +81,11 @@ public class UserBookingService {
         }
         System.out.println("Ticket not found");
         return false;
+    }
+    public List<Train> getTrains(){
+        try{
+            TrainService trainService = new TrainService();
+            return trainService.searchTrains(source,destination);
+        }
     }
 }

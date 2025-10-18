@@ -3,9 +3,12 @@
  */
 package ticket.booking;
 
+import ticket.booking.entities.User;
 import ticket.booking.services.UserBookingService;
+import ticket.booking.util.UserServiceUtil;
 
 import java.io.IOException;
+import java.sql.Array;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -21,6 +24,56 @@ public class App {
         }catch (IOException e){
             System.out.println("Something went wrong");
             return;
+        }
+
+        while (option != 7){
+            System.out.println("Choose Option");
+            System.out.println("1. Sign Up");
+            System.out.println("2. Login");
+            System.out.println("3. Fetch Bookings");
+            System.out.println("4. Search Trains");
+            System.out.println("5. Book a Seat");
+            System.out.println("6. Cancel the Booking");
+            System.out.println("7. Exit the App");
+            option = sc.nextInt();
+            switch(option){
+                case 1:
+                    System.out.println("Enter Username to Signup");
+                    String nameToSignup = sc.next();
+                    System.out.println("Enter Password");
+                    String passwordToSignup = sc.next();
+                    //not keeping the hashed password in db directly has kr rhe h
+                    User UserToSignup = new User(nameToSignup,passwordToSignup, UserServiceUtil.hashPassword(passwordToSignup),new ArrayList<>(), UUID.randomUUID().toString());
+                    userBookingService.signUp(UserToSignup);
+                    break;
+
+                case 2:
+                    System.out.println("Enter Username to Login");
+                    String nameToLogin = sc.next();
+                    System.out.println("Enter Password");
+                    String passwordToLogin = sc.next();
+                    //not keeping the hashed password in db directly has kr rhe h
+                    User UserToLogin = new User(nameToLogin,passwordToLogin, UserServiceUtil.hashPassword(passwordToLogin),new ArrayList<>(), UUID.randomUUID().toString());
+                    try{
+                        userBookingService = new UserBookingService(UserToLogin);
+                    }catch (IOException e){
+                        return;
+                    }
+                    break;
+
+                case 3:
+                    System.out.println("Fetching your bookings");
+                    userBookingService.fetchBooking();
+                    break;
+
+                case 4:
+                    System.out.println("Type your source station");
+                    String source = sc.next();
+                    System.out.println("Type your destination station");
+                    String destination = sc.next();
+                    List<Train> trains = userBookingService.getTrains(source,destination);
+                    break;
+            }
         }
     }
 }
