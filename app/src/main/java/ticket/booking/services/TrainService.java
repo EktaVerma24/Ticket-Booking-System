@@ -7,6 +7,7 @@ import ticket.booking.entities.Train;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Type;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.OptionalInt;
@@ -16,11 +17,20 @@ import java.util.stream.IntStream;
 public class TrainService{
     private List<Train> trainList;
     private ObjectMapper objectMapper = new ObjectMapper();
-    private static final String TRAIN_DB_PATH = "..localDB/trains.json";
+    private static final String TRAIN_DB_PATH = "localDb/trains.json";
 
-    public TrainService() throws Exception{
+    public TrainService() throws IOException {
         File trains = new File(TRAIN_DB_PATH);
-        trainList = objectMapper.readValue(trains, new TypeReference<List<Train>>() {});
+
+        if(trains.exists() && trains.length() > 0){
+            trainList = objectMapper.readValue(trains, new TypeReference<List<Train>>() {});
+        }else{
+            trainList = new ArrayList<>();
+
+            if(!trains.exists()){
+                saveTrainListToFile();
+            }
+        }
 
     }
 
@@ -63,6 +73,11 @@ public class TrainService{
 
     private boolean validTrain(Train train, String source, String destination){
         List<String> stationOrder = train.getStations();
+
+        // Normalize the station list to lowercase for accurate searching
+        List<String> normalizedStations = stationOrder.stream()
+                .map(String::toLowerCase)
+                .collect(Collectors.toList());
 
         int sourceIndex = stationOrder.indexOf(source.toLowerCase());
         int destinationIndex = stationOrder.indexOf(destination.toLowerCase());

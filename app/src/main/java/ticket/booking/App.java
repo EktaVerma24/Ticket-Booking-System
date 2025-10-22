@@ -3,6 +3,7 @@
  */
 package ticket.booking;
 
+import ticket.booking.entities.Train;
 import ticket.booking.entities.User;
 import ticket.booking.services.UserBookingService;
 import ticket.booking.util.UserServiceUtil;
@@ -16,6 +17,11 @@ public class App {
 
     public static void main(String[] args) {
       System.out.println("Running Train Ticket Booking System");
+        // --- TEMPORARY DEBUG CODE START ---
+        String currentDir = System.getProperty("user.dir");
+        System.out.println("DEBUG: Current Working Directory is: " + currentDir);
+        // --- TEMPORARY DEBUG CODE END ---
+
       Scanner sc = new Scanner(System.in);
       int option = 0;
         UserBookingService userBookingService;
@@ -23,6 +29,7 @@ public class App {
             userBookingService = new UserBookingService();
         }catch (IOException e){
             System.out.println("Something went wrong");
+            e.printStackTrace();
             return;
         }
 
@@ -63,7 +70,7 @@ public class App {
 
                 case 3:
                     System.out.println("Fetching your bookings");
-                    userBookingService.fetchBooking();
+                    userBookingService.fetchBookings();
                     break;
 
                 case 4:

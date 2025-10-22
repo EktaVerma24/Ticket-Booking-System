@@ -1,14 +1,14 @@
 [
   {
-    "train_id": "bacs",
-    "train_no": 12345,
+    "trainId": "bacs",
+    "trainNo": 12345,
     "seats": [
       [0, 0, 0, 0, 0, 0],
       [0, 0, 0, 0, 0, 0],
       [0, 0, 0, 0, 0, 0],
       [0, 0, 0, 0, 0, 0]
     ],
-    "station_times": {
+    "stationTimes": {
       "Banglore": "13:50:00",
       "Jaipur": "13:50:00",
       "Delhi": "13:50:00"
@@ -16,15 +16,15 @@
     "stations": ["Banglore", "Jaipur", "Delhi"]
   },
   {
-    "train_id": "shatabdi",
-    "train_no": 67890,
+    "trainId": "shatabdi",
+    "trainNo": 67890,
     "seats": [
       [0, 0, 0, 0, 0, 0],
       [0, 0, 0, 0, 0, 0],
       [0, 0, 0, 0, 0, 0],
       [0, 0, 0, 0, 0, 0]
     ],
-    "station_times": {
+    "stationTimes": {
       "Mumbai": "09:00:00",
       "Pune": "11:30:00",
       "Nagpur": "16:45:00"
